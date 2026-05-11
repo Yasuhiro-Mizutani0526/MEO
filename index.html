@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HALUX ローカル集客改善パッケージ｜収益性シミュレーター</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --panel2:#f8fafc;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#dbe3ef;
+      --navy:#102a43;
+      --blue:#2563eb;
+      --cyan:#0891b2;
+      --green:#059669;
+      --amber:#d97706;
+      --red:#dc2626;
+      --purple:#7c3aed;
+      --shadow: 0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP","Hiragino Sans","Yu Gothic",Arial,sans-serif;line-height:1.6}
+    header{background:linear-gradient(135deg,#0b1930,#1e3a8a 56%,#0891b2);color:#fff;padding:34px 24px 30px}
+    .wrap{max-width:1280px;margin:0 auto}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:end}
+    h1{margin:0;font-size:clamp(24px,3.4vw,42px);line-height:1.18;letter-spacing:.01em}
+    .subtitle{margin:12px 0 0;color:#dbeafe;font-size:15px;max-width:760px}
+    .hero-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:18px;backdrop-filter:blur(8px)}
+    .hero-card b{font-size:15px}
+    .hero-card p{margin:8px 0 0;color:#e0f2fe;font-size:13px}
+    nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .tabs{max-width:1280px;margin:0 auto;display:flex;gap:10px;padding:10px 16px;overflow:auto}
+    .tabs a{white-space:nowrap;text-decoration:none;color:#334155;border:1px solid var(--line);padding:8px 12px;border-radius:999px;background:#fff;font-size:13px}
+    .tabs a:hover{border-color:#93c5fd;color:#1d4ed8}
+    main{max-width:1280px;margin:0 auto;padding:22px 16px 42px}
+    section{margin-top:22px}
+    .grid{display:grid;gap:16px}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+    .card.flat{box-shadow:none}
+    .card h2,.card h3{margin:0 0 12px;line-height:1.3}
+    .card h2{font-size:22px}
+    .card h3{font-size:17px}
+    .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+    .kpi{display:flex;flex-direction:column;gap:4px;min-height:112px}
+    .kpi .label{color:var(--muted);font-size:12px}
+    .kpi .value{font-weight:800;font-size:clamp(23px,2.5vw,34px);letter-spacing:-.02em}
+    .kpi .sub{font-size:12px;color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;background:#eff6ff;color:#1d4ed8}
+    .pill.good{background:#ecfdf5;color:#047857}
+    .pill.warn{background:#fffbeb;color:#b45309}
+    .pill.bad{background:#fef2f2;color:#b91c1c}
+    .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .buttons{display:flex;flex-wrap:wrap;gap:8px}
+    button,select,input{font:inherit}
+    button{border:1px solid var(--line);background:#fff;color:#0f172a;border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:700;font-size:13px}
+    button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+    button.green{background:var(--green);border-color:var(--green);color:#fff}
+    button:hover{filter:brightness(.97)}
+    label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:5px}
+    input,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:9px 10px;color:#0f172a;outline:none}
+    input:focus,select:focus{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.16)}
+    .form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .form-grid.three{grid-template-columns:repeat(3,1fr)}
+    .form-grid.two{grid-template-columns:repeat(2,1fr)}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff}
+    th,td{padding:10px 9px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:13px;vertical-align:middle}
+    th{background:#0f2942;color:#fff;text-align:left;font-weight:800;position:sticky;top:48px;z-index:1}
+    tr:last-child td{border-bottom:none}
+    th:last-child,td:last-child{border-right:none}
+    td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+    td input{padding:7px 8px;font-size:13px;border-radius:10px;text-align:right}
+    .table-wrap{overflow:auto;max-height:640px;border-radius:14px}
+    .mini{font-size:12px;color:var(--muted)}
+    .positive{color:var(--green);font-weight:800}
+    .negative{color:var(--red);font-weight:800}
+    .chart{width:100%;height:330px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#fff,#f8fafc);padding:12px;overflow:hidden}
+    .chart svg{width:100%;height:100%}
+    .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px;color:var(--muted)}
+    .legend span{display:inline-flex;align-items:center;gap:6px}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+    .dot.rev{background:var(--blue)}.dot.gp{background:var(--green)}.dot.op{background:var(--amber)}.dot.mrr{background:var(--purple)}
+    .callout{border-left:5px solid var(--blue);background:#eff6ff;border-radius:14px;padding:14px;color:#1e3a8a;font-size:14px}
+    .callout strong{display:block;margin-bottom:3px}
+    .warnbox{border-left:5px solid var(--amber);background:#fffbeb;border-radius:14px;padding:14px;color:#92400e;font-size:14px}
+    .footer{color:#64748b;font-size:12px;text-align:center;margin-top:28px}
+    .split{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+    .side{position:sticky;top:70px}
+    .side .card{box-shadow:none}
+    .compact-table th,.compact-table td{padding:8px;font-size:12px}
+    .status-list{display:grid;gap:9px}
+    .status-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .status-item b{font-size:13px}.status-item span{font-size:12px;color:var(--muted)}
+    @media (max-width:1050px){.hero,.grid.cols-4,.grid.cols-3,.grid.cols-2,.split{grid-template-columns:1fr}.form-grid,.form-grid.three,.form-grid.two{grid-template-columns:repeat(2,1fr)}.side{position:static}}
+    @media (max-width:640px){header{padding:28px 16px}.form-grid,.form-grid.three,.form-grid.two{grid-template-columns:1fr}.tabs{padding:8px}.card{padding:14px}th,td{font-size:12px;padding:8px}.chart{height:280px}}
+    @media print{nav,.buttons,.tabs,button{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.side{position:static}.chart{height:260px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="pill">HALUX Local Growth Package</div>
+        <h1>ローカル集客改善パッケージ<br>収益性シミュレーター</h1>
+        <p class="subtitle">初期構築、月額改善、成果報酬、代理店手数料、制作工数、固定費をまとめて試算できます。GitHub Pagesにアップロードするだけで動作する静的HTML版です。</p>
+      </div>
+      <div class="hero-card">
+        <b>使い方</b>
+        <p>① シナリオを選択 → ② 営業前提・プラン単価・工数を調整 → ③ 12か月の売上、粗利、営業利益、MRR、損益分岐を確認</p>
+      </div>
+    </div>
+  </header>
+  <nav>
+    <div class="tabs">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#scenario">前提入力</a>
+      <a href="#plans">プラン設定</a>
+      <a href="#monthly">月次試算</a>
+      <a href="#breakeven">損益分岐</a>
+      <a href="#howto">導入方法</a>
+    </div>
+  </nav>
+  <main>
+    <section id="dashboard">
+      <div class="toolbar">
+        <div>
+          <h2 style="margin:0">Dashboard</h2>
+          <p class="note">入力変更は即時反映されます。数値は税抜ベースの管理会計用です。</p>
+        </div>
+        <div class="buttons">
+          <button class="primary" onclick="applyPreset(document.getElementById('preset').value)">シナリオ反映</button>
+          <button onclick="saveState()">入力を保存</button>
+          <button onclick="resetState()">初期化</button>
+          <button class="green" onclick="downloadCSV()">月次CSV出力</button>
+        </div>
+      </div>
+      <div class="grid cols-4" id="kpis"></div>
+      <div class="grid cols-2" style="margin-top:16px">
+        <div class="card">
+          <h3>12か月推移</h3>
+          <div class="chart" id="chart"></div>
+          <div class="legend">
+            <span><i class="dot rev"></i>売上</span>
+            <span><i class="dot gp"></i>粗利</span>
+            <span><i class="dot op"></i>営業利益</span>
+            <span><i class="dot mrr"></i>MRR</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>経営判断サマリー</h3>
+          <div class="status-list" id="summaryList"></div>
+          <div class="warnbox" style="margin-top:12px">
+            <strong>評価の見方</strong>
+            代理店経由率が高い場合、初期構築は成立しやすい一方、月額運用は手数料と工数で利益が薄くなりやすいです。月額の代理店報酬率は初期構築より低めに設定してください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenario" class="split">
+      <aside class="side">
+        <div class="card">
+          <h3>シナリオ選択</h3>
+          <label for="preset">プリセット</label>
+          <select id="preset">
+            <option value="conservative">Conservative｜慎重</option>
+            <option value="base" selected>Base｜標準</option>
+            <option value="aggressive">Aggressive｜攻め</option>
+          </select>
+          <p class="note">プリセットを選び「シナリオ反映」を押すと、右側の前提値が更新されます。</p>
+          <div class="callout" style="margin-top:14px">
+            <strong>推奨の初期検証</strong>
+            100社調査 → 30社営業 → 1件受注を最初の合格ラインとして置く設計です。
+          </div>
+        </div>
+      </aside>
+      <div class="card">
+        <h2>前提入力</h2>
+        <div class="form-grid">
+          <div><label>月間リストアップ数</label><input type="number" id="leads" value="150"></div>
+          <div><label>有効営業対象率 %</label><input type="number" id="qualifiedRate" value="30" step="0.1"></div>
+          <div><label>接触率 %</label><input type="number" id="contactRate" value="35" step="0.1"></div>
+          <div><label>商談化率 %</label><input type="number" id="meetingRate" value="25" step="0.1"></div>
+          <div><label>初期構築 成約率 %</label><input type="number" id="closeRate" value="35" step="0.1"></div>
+          <div><label>代理店経由率 %</label><input type="number" id="agencyShare" value="70" step="0.1"></div>
+          <div><label>社内工数単価 円/時</label><input type="number" id="hourlyCost" value="6000" step="100"></div>
+          <div><label>月間固定費 円</label><input type="number" id="fixedCost" value="300000" step="10000"></div>
+          <div><label>月額プラン付帯率 %</label><input type="number" id="careAttachRate" value="60" step="0.1"></div>
+          <div><label>月額解約率 % / 月</label><input type="number" id="churnRate" value="3" step="0.1"></div>
+          <div><label>成果報酬導入社数 / 月</label><input type="number" id="performanceClients" value="0" step="1"></div>
+          <div><label>1社あたり有効問い合わせ数 / 月</label><input type="number" id="validLeadsPerClient" value="4" step="0.1"></div>
+        </div>
+        <h3 style="margin-top:20px">販売ミックス</h3>
+        <div class="form-grid three">
+          <div><label>Local Entry 比率 %</label><input type="number" id="mixEntry" value="35" step="0.1"></div>
+          <div><label>Local Growth 比率 %</label><input type="number" id="mixGrowth" value="55" step="0.1"></div>
+          <div><label>Local Dominance 比率 %</label><input type="number" id="mixDominance" value="10" step="0.1"></div>
+          <div><label>Care Lite 比率 %</label><input type="number" id="mixCareLite" value="30" step="0.1"></div>
+          <div><label>Care Growth 比率 %</label><input type="number" id="mixCareGrowth" value="60" step="0.1"></div>
+          <div><label>Care Strategy 比率 %</label><input type="number" id="mixCareStrategy" value="10" step="0.1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2>プラン設定</h2>
+            <p class="note">単価、直接原価、工数、代理店手数料率を変更できます。</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="planTable">
+            <thead>
+              <tr>
+                <th>区分</th><th>プラン</th><th class="num">単価</th><th class="num">直接原価</th><th class="num">工数</th><th class="num">代理店手数料率</th><th>説明</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note">直接原価は、外注費・素材・ツール・サーバー等の変動費を想定します。社内工数は「工数 × 社内工数単価」で別途計算します。</p>
+      </div>
+    </section>
+
+    <section id="monthly">
+      <div class="card">
+        <h2>月次試算</h2>
+        <div class="table-wrap">
+          <table id="monthlyTable">
+            <thead>
+              <tr>
+                <th>月</th><th class="num">新規受注数</th><th class="num">初期売上</th><th class="num">MRR</th><th class="num">成果報酬</th><th class="num">総売上</th><th class="num">変動原価</th><th class="num">代理店手数料</th><th class="num">粗利</th><th class="num">固定費</th><th class="num">営業利益</th><th class="num">累計営業利益</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="breakeven">
+      <div class="grid cols-2">
+        <div class="card">
+          <h2>損益分岐・感度分析</h2>
+          <div id="breakEvenBox"></div>
+          <h3 style="margin-top:16px">代理店手数料率別 営業利益</h3>
+          <div class="table-wrap" style="max-height:460px">
+            <table class="compact-table" id="sensitivityTable">
+              <thead><tr><th>初期手数料率</th><th>月額手数料率</th><th class="num">12か月営業利益</th><th class="num">利益率</th><th>判定</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>プラン別ユニットエコノミクス</h2>
+          <div class="table-wrap" style="max-height:560px">
+            <table class="compact-table" id="unitTable">
+              <thead><tr><th>プラン</th><th class="num">HALUX売上</th><th class="num">総原価</th><th class="num">粗利</th><th class="num">粗利率</th><th>評価</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="howto">
+      <div class="card">
+        <h2>GitHubでの公開方法</h2>
+        <ol>
+          <li>このフォルダの <b>index.html</b> と <b>.nojekyll</b> をGitHubリポジトリのルートにアップロードします。</li>
+          <li>GitHubで <b>Settings → Pages</b> を開きます。</li>
+          <li><b>Deploy from a branch</b> を選択し、Branchを <b>main / root</b> にして保存します。</li>
+          <li>表示されたURLにアクセスすると、このシミュレーターをブラウザで利用できます。</li>
+        </ol>
+        <p class="note">外部ライブラリを使っていないため、GitHub Pages以外でも静的ホスティングにそのまま置けます。ローカルで index.html を開いても動作します。</p>
+      </div>
+    </section>
+
+    <div class="footer">© HALUX Profitability Simulator｜Static HTML version</div>
+  </main>
+<script>
+const yen = n => (Math.round(n)||0).toLocaleString('ja-JP') + '円';
+const pct = n => (isFinite(n)? n:0).toFixed(1) + '%';
+const num = id => Number(document.getElementById(id).value || 0);
+const byId = id => document.getElementById(id);
+
+const defaultPlans = [
+  {key:'entry', type:'初期構築', name:'Local Entry', price:500000, directCost:40000, hours:28, agencyRate:40, desc:'問い合わせの受け皿を整える入口商品'},
+  {key:'growth', type:'初期構築', name:'Local Growth', price:1000000, directCost:80000, hours:55, agencyRate:40, desc:'競合と比較された時に勝てる訴求・導線を設計'},
+  {key:'dominance', type:'初期構築', name:'Local Dominance', price:3000000, directCost:220000, hours:160, agencyRate:45, desc:'複数エリア・複数LPの地域市場攻略'},
+  {key:'careLite', type:'月額改善', name:'Care Lite', price:50000, directCost:5000, hours:4, agencyRate:15, desc:'最低限の改善サイクル'},
+  {key:'careGrowth', type:'月額改善', name:'Care Growth', price:100000, directCost:10000, hours:8, agencyRate:20, desc:'主力の継続改善'},
+  {key:'careStrategy', type:'月額改善', name:'Care Strategy', price:200000, directCost:20000, hours:16, agencyRate:25, desc:'複数導線・複数LPの改善'},
+  {key:'performance', type:'成果報酬', name:'Performance Lead', price:50000, directCost:3000, hours:0.8, agencyRate:20, desc:'有効問い合わせ1件あたり課金'}
+];
+let plans = JSON.parse(JSON.stringify(defaultPlans));
+
+const presets = {
+  conservative:{leads:100, qualifiedRate:25, contactRate:25, meetingRate:20, closeRate:25, agencyShare:80, hourlyCost:6000, fixedCost:250000, careAttachRate:45, churnRate:5, performanceClients:0, validLeadsPerClient:3, mixEntry:50, mixGrowth:45, mixDominance:5, mixCareLite:45, mixCareGrowth:50, mixCareStrategy:5},
+  base:{leads:150, qualifiedRate:30, contactRate:35, meetingRate:25, closeRate:35, agencyShare:70, hourlyCost:6000, fixedCost:300000, careAttachRate:60, churnRate:3, performanceClients:0, validLeadsPerClient:4, mixEntry:35, mixGrowth:55, mixDominance:10, mixCareLite:30, mixCareGrowth:60, mixCareStrategy:10},
+  aggressive:{leads:300, qualifiedRate:35, contactRate:45, meetingRate:30, closeRate:40, agencyShare:60, hourlyCost:6000, fixedCost:450000, careAttachRate:70, churnRate:2, performanceClients:1, validLeadsPerClient:6, mixEntry:25, mixGrowth:60, mixDominance:15, mixCareLite:20, mixCareGrowth:60, mixCareStrategy:20}
+};
+function plan(key){return plans.find(p=>p.key===key)}
+function setValue(id,v){ const el=byId(id); if(el) el.value=v; }
+function applyPreset(name){
+  const p = presets[name] || presets.base;
+  Object.keys(p).forEach(k=>setValue(k,p[k]));
+  renderAll();
+}
+function buildPlanTable(){
+  const tbody = document.querySelector('#planTable tbody');
+  tbody.innerHTML='';
+  plans.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${p.type}</td><td><b>${p.name}</b></td>
+    <td><input type="number" value="${p.price}" data-plan="${i}" data-field="price"></td>
+    <td><input type="number" value="${p.directCost}" data-plan="${i}" data-field="directCost"></td>
+    <td><input type="number" value="${p.hours}" step="0.1" data-plan="${i}" data-field="hours"></td>
+    <td><input type="number" value="${p.agencyRate}" step="0.1" data-plan="${i}" data-field="agencyRate"></td>
+    <td class="mini">${p.desc}</td>`;
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',e=>{
+    const i=Number(e.target.dataset.plan); const f=e.target.dataset.field;
+    plans[i][f]=Number(e.target.value||0); renderAll(false);
+  }));
+}
+function getMix(){
+  const initRaw = {entry:num('mixEntry'), growth:num('mixGrowth'), dominance:num('mixDominance')};
+  const careRaw = {careLite:num('mixCareLite'), careGrowth:num('mixCareGrowth'), careStrategy:num('mixCareStrategy')};
+  const norm = o => { const s=Object.values(o).reduce((a,b)=>a+b,0)||1; const r={}; Object.keys(o).forEach(k=>r[k]=o[k]/s); return r; };
+  return {init:norm(initRaw), care:norm(careRaw)};
+}
+function simulate(overrides={}){
+  const opts = {
+    leads:num('leads'), qualifiedRate:num('qualifiedRate')/100, contactRate:num('contactRate')/100, meetingRate:num('meetingRate')/100, closeRate:num('closeRate')/100,
+    agencyShare:num('agencyShare')/100, hourlyCost:num('hourlyCost'), fixedCost:num('fixedCost'), careAttachRate:num('careAttachRate')/100, churnRate:num('churnRate')/100,
+    performanceClients:num('performanceClients'), validLeadsPerClient:num('validLeadsPerClient'), ...overrides
+  };
+  const mix = getMix();
+  const rows=[];
+  let activeCare={careLite:0, careGrowth:0, careStrategy:0};
+  let cumulativeProfit=0;
+  for(let m=1;m<=12;m++){
+    Object.keys(activeCare).forEach(k=>activeCare[k]*=(1-opts.churnRate));
+    const qualified = opts.leads * opts.qualifiedRate;
+    const contacts = qualified * opts.contactRate;
+    const meetings = contacts * opts.meetingRate;
+    const deals = meetings * opts.closeRate;
+    const initCounts = {entry:deals*mix.init.entry, growth:deals*mix.init.growth, dominance:deals*mix.init.dominance};
+    const careNewTotal = deals * opts.careAttachRate;
+    activeCare.careLite += careNewTotal*mix.care.careLite;
+    activeCare.careGrowth += careNewTotal*mix.care.careGrowth;
+    activeCare.careStrategy += careNewTotal*mix.care.careStrategy;
+
+    const initRevenue = Object.entries(initCounts).reduce((a,[k,c])=>a+c*plan(k).price,0);
+    const mrr = Object.entries(activeCare).reduce((a,[k,c])=>a+c*plan(k).price,0);
+    const perf = plan('performance');
+    const perfClients = opts.performanceClients * m;
+    const performanceRevenue = perfClients * opts.validLeadsPerClient * perf.price;
+    const revenue = initRevenue + mrr + performanceRevenue;
+
+    const initDirect = Object.entries(initCounts).reduce((a,[k,c])=>a+c*plan(k).directCost,0);
+    const careDirect = Object.entries(activeCare).reduce((a,[k,c])=>a+c*plan(k).directCost,0);
+    const perfDirect = perfClients * opts.validLeadsPerClient * perf.directCost;
+    const initLabor = Object.entries(initCounts).reduce((a,[k,c])=>a+c*plan(k).hours*opts.hourlyCost,0);
+    const careLabor = Object.entries(activeCare).reduce((a,[k,c])=>a+c*plan(k).hours*opts.hourlyCost,0);
+    const perfLabor = perfClients * opts.validLeadsPerClient * perf.hours*opts.hourlyCost;
+    const variableCost = initDirect + careDirect + perfDirect + initLabor + careLabor + perfLabor;
+
+    const agencyFeeInit = Object.entries(initCounts).reduce((a,[k,c])=>a+c*plan(k).price*plan(k).agencyRate/100*opts.agencyShare,0);
+    const agencyFeeCare = Object.entries(activeCare).reduce((a,[k,c])=>a+c*plan(k).price*plan(k).agencyRate/100*opts.agencyShare,0);
+    const agencyFeePerf = performanceRevenue * perf.agencyRate/100 * opts.agencyShare;
+    const agencyFee = agencyFeeInit + agencyFeeCare + agencyFeePerf;
+    const grossProfit = revenue - variableCost - agencyFee;
+    const operatingProfit = grossProfit - opts.fixedCost;
+    cumulativeProfit += operatingProfit;
+    rows.push({month:m, deals, initCounts, activeCare:{...activeCare}, initRevenue, mrr, performanceRevenue, revenue, variableCost, agencyFee, grossProfit, fixedCost:opts.fixedCost, operatingProfit, cumulativeProfit, meetings, contacts, qualified});
+  }
+  return rows;
+}
+function renderKpis(rows){
+  const totalRevenue=rows.reduce((a,r)=>a+r.revenue,0);
+  const totalGP=rows.reduce((a,r)=>a+r.grossProfit,0);
+  const totalOP=rows.reduce((a,r)=>a+r.operatingProfit,0);
+  const lastMRR=rows[rows.length-1].mrr;
+  const breakMonth=rows.find(r=>r.cumulativeProfit>0)?.month;
+  const margin=totalRevenue? totalOP/totalRevenue*100:0;
+  const kpis=[
+    ['12か月売上',yen(totalRevenue),`最終月MRR：${yen(lastMRR)}`,''],
+    ['12か月粗利',yen(totalGP),`粗利率：${pct(totalRevenue?totalGP/totalRevenue*100:0)}`,'good'],
+    ['12か月営業利益',yen(totalOP),`営業利益率：${pct(margin)}`, totalOP>=0?'good':'bad'],
+    ['損益分岐月',breakMonth?`${breakMonth}か月目`:'未達',`累計営業利益：${yen(rows[11].cumulativeProfit)}`, breakMonth?'good':'warn']
+  ];
+  const box=byId('kpis'); box.innerHTML='';
+  kpis.forEach(([label,value,sub,type])=>{
+    const div=document.createElement('div'); div.className='card kpi';
+    div.innerHTML=`<span class="label">${label}</span><span class="value ${type==='bad'?'negative':type==='good'?'positive':''}">${value}</span><span class="sub">${sub}</span>`;
+    box.appendChild(div);
+  });
+}
+function renderSummary(rows){
+  const totalRevenue=rows.reduce((a,r)=>a+r.revenue,0), totalOP=rows.reduce((a,r)=>a+r.operatingProfit,0), totalGP=rows.reduce((a,r)=>a+r.grossProfit,0);
+  const gpRate=totalRevenue?totalGP/totalRevenue*100:0, opRate=totalRevenue?totalOP/totalRevenue*100:0;
+  const finalMRR=rows[11].mrr;
+  const avgDeals=rows.reduce((a,r)=>a+r.deals,0)/12;
+  const items=[];
+  items.push({t:'事業性', v: totalOP>0?'黒字化可能':'現条件では赤字', s:`営業利益率 ${pct(opRate)}`, c: totalOP>0?'good':'bad'});
+  items.push({t:'月額化', v: finalMRR>=300000?'継続収益が積み上がる':'MRRが弱い', s:`12か月目MRR ${yen(finalMRR)}`, c: finalMRR>=300000?'good':'warn'});
+  items.push({t:'受注ペース', v: avgDeals>=1?'検証ライン到達':'営業量不足の可能性', s:`平均新規受注 ${avgDeals.toFixed(2)}件/月`, c: avgDeals>=1?'good':'warn'});
+  items.push({t:'粗利率', v: gpRate>=45?'良好':'改善余地あり', s:`粗利率 ${pct(gpRate)}`, c: gpRate>=45?'good':'warn'});
+  const box=byId('summaryList'); box.innerHTML='';
+  items.forEach(x=>{
+    const div=document.createElement('div'); div.className='status-item';
+    div.innerHTML=`<div><b>${x.t}</b><br><span>${x.s}</span></div><em class="pill ${x.c}">${x.v}</em>`;
+    box.appendChild(div);
+  });
+}
+function renderChart(rows){
+  const w=800,h=300,p=38;
+  const max=Math.max(...rows.flatMap(r=>[r.revenue,r.grossProfit,Math.max(r.operatingProfit,0),r.mrr]),1);
+  const min=Math.min(...rows.flatMap(r=>[r.operatingProfit,0]));
+  const span=max-min || 1;
+  const x=i=>p + i*(w-2*p)/11;
+  const y=v=>h-p - (v-min)*(h-2*p)/span;
+  const line=(field,color)=>`<polyline fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${rows.map((r,i)=>`${x(i)},${y(r[field])}`).join(' ')}"/>`;
+  const zeroY=y(0);
+  byId('chart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+    <rect x="0" y="0" width="${w}" height="${h}" fill="url(#fade)" opacity=".35"/>
+    ${[0,1,2,3,4].map(i=>`<line x1="${p}" x2="${w-p}" y1="${p+i*(h-2*p)/4}" y2="${p+i*(h-2*p)/4}" stroke="#dbe3ef"/>`).join('')}
+    <line x1="${p}" x2="${w-p}" y1="${zeroY}" y2="${zeroY}" stroke="#94a3b8" stroke-dasharray="5 5"/>
+    ${line('revenue','#2563eb')}${line('grossProfit','#059669')}${line('operatingProfit','#d97706')}${line('mrr','#7c3aed')}
+    ${rows.map((r,i)=>`<text x="${x(i)}" y="${h-10}" text-anchor="middle" font-size="11" fill="#64748b">${r.month}</text>`).join('')}
+    <text x="${p}" y="18" font-size="12" fill="#64748b">最大 ${yen(max)}</text>
+  </svg>`;
+}
+function renderMonthly(rows){
+  const tb=document.querySelector('#monthlyTable tbody'); tb.innerHTML='';
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.month}月目</td><td class="num">${r.deals.toFixed(2)}</td><td class="num">${yen(r.initRevenue)}</td><td class="num">${yen(r.mrr)}</td><td class="num">${yen(r.performanceRevenue)}</td><td class="num"><b>${yen(r.revenue)}</b></td><td class="num">${yen(r.variableCost)}</td><td class="num">${yen(r.agencyFee)}</td><td class="num">${yen(r.grossProfit)}</td><td class="num">${yen(r.fixedCost)}</td><td class="num ${r.operatingProfit>=0?'positive':'negative'}">${yen(r.operatingProfit)}</td><td class="num ${r.cumulativeProfit>=0?'positive':'negative'}">${yen(r.cumulativeProfit)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderBreakEven(rows){
+  const totalRevenue=rows.reduce((a,r)=>a+r.revenue,0);
+  const totalOP=rows.reduce((a,r)=>a+r.operatingProfit,0);
+  const breakMonth=rows.find(r=>r.cumulativeProfit>0)?.month;
+  const last=rows[11];
+  byId('breakEvenBox').innerHTML=`<div class="grid cols-2">
+    <div class="callout"><strong>損益分岐月</strong>${breakMonth?breakMonth+'か月目':'12か月では未達'}</div>
+    <div class="callout"><strong>最終月営業利益</strong>${yen(last.operatingProfit)}</div>
+    <div class="callout"><strong>12か月売上</strong>${yen(totalRevenue)}</div>
+    <div class="callout"><strong>12か月営業利益</strong>${yen(totalOP)}</div>
+  </div>`;
+}
+function renderSensitivity(){
+  const tb=document.querySelector('#sensitivityTable tbody'); tb.innerHTML='';
+  const originalRates=plans.map(p=>p.agencyRate);
+  [10,20,30,40,50].forEach(initRate=>{
+    [5,10,15,20,25].forEach(careRate=>{
+      plans.forEach(p=>{ if(p.type==='初期構築') p.agencyRate=initRate; if(p.type==='月額改善') p.agencyRate=careRate; });
+      const rows=simulate();
+      const rev=rows.reduce((a,r)=>a+r.revenue,0), op=rows.reduce((a,r)=>a+r.operatingProfit,0);
+      const rate=rev?op/rev*100:0;
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${initRate}%</td><td>${careRate}%</td><td class="num ${op>=0?'positive':'negative'}">${yen(op)}</td><td class="num">${pct(rate)}</td><td>${op>0?'<span class="pill good">可</span>':'<span class="pill bad">厳しい</span>'}</td>`;
+      tb.appendChild(tr);
+    });
+  });
+  plans.forEach((p,i)=>p.agencyRate=originalRates[i]);
+}
+function renderUnit(){
+  const tb=document.querySelector('#unitTable tbody'); tb.innerHTML='';
+  const hourly=num('hourlyCost'), agencyShare=num('agencyShare')/100;
+  plans.forEach(p=>{
+    const agency=p.price*p.agencyRate/100*agencyShare;
+    const cost=p.directCost + p.hours*hourly + agency;
+    const gp=p.price-cost;
+    const rate=p.price?gp/p.price*100:0;
+    let evalText = rate>=45?'良好':rate>=25?'要管理':'厳しい';
+    let cls = rate>=45?'good':rate>=25?'warn':'bad';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><b>${p.name}</b><br><span class="mini">${p.type}</span></td><td class="num">${yen(p.price)}</td><td class="num">${yen(cost)}</td><td class="num ${gp>=0?'positive':'negative'}">${yen(gp)}</td><td class="num">${pct(rate)}</td><td><span class="pill ${cls}">${evalText}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+function renderAll(rebuildPlan=false){
+  const rows=simulate();
+  renderKpis(rows); renderSummary(rows); renderChart(rows); renderMonthly(rows); renderBreakEven(rows); renderSensitivity(); renderUnit();
+  if(rebuildPlan) buildPlanTable();
+}
+function getState(){
+  const ids=['leads','qualifiedRate','contactRate','meetingRate','closeRate','agencyShare','hourlyCost','fixedCost','careAttachRate','churnRate','performanceClients','validLeadsPerClient','mixEntry','mixGrowth','mixDominance','mixCareLite','mixCareGrowth','mixCareStrategy','preset'];
+  const inputs={}; ids.forEach(id=>inputs[id]=byId(id)?.value);
+  return {inputs,plans};
+}
+function saveState(){ localStorage.setItem('haluxProfitSim', JSON.stringify(getState())); alert('保存しました。'); }
+function loadState(){
+  const raw=localStorage.getItem('haluxProfitSim');
+  if(!raw) return false;
+  try{ const s=JSON.parse(raw); Object.entries(s.inputs||{}).forEach(([k,v])=>setValue(k,v)); if(s.plans) plans=s.plans; return true; }catch(e){return false;}
+}
+function resetState(){ if(confirm('入力内容を初期化しますか？')){localStorage.removeItem('haluxProfitSim'); plans=JSON.parse(JSON.stringify(defaultPlans)); applyPreset('base'); buildPlanTable(); renderAll();}}
+function downloadCSV(){
+  const rows=simulate();
+  const header=['month','deals','initial_revenue','mrr','performance_revenue','total_revenue','variable_cost','agency_fee','gross_profit','fixed_cost','operating_profit','cumulative_profit'];
+  const csv=[header.join(',')].concat(rows.map(r=>[r.month,r.deals.toFixed(4),Math.round(r.initRevenue),Math.round(r.mrr),Math.round(r.performanceRevenue),Math.round(r.revenue),Math.round(r.variableCost),Math.round(r.agencyFee),Math.round(r.grossProfit),Math.round(r.fixedCost),Math.round(r.operatingProfit),Math.round(r.cumulativeProfit)].join(','))).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}); const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='halux_profit_simulation.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function bindInputs(){
+  document.querySelectorAll('input,select').forEach(el=>{
+    if(el.closest('#planTable')) return;
+    el.addEventListener('input',()=>renderAll());
+    el.addEventListener('change',()=>renderAll());
+  });
+}
+loadState(); buildPlanTable(); bindInputs(); renderAll();
+</script>
+</body>
+</html>
